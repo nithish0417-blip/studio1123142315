@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "A production-style, browser-only color palette studio designed for static hosting such as Netlify.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nithish0417-blip/studio1123142315.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nithish0417-blip/studio1123142315/issues"
+  },
+  "homepage": "https://github.com/nithish0417-blip/studio1123142315#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
