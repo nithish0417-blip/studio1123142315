@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Color Studio — an advanced browser-based color palette generator, converter, accessibility checker and gradient tool.">
+<meta name="theme-color" content="#090d16">
+<title>Color Studio — Advanced Color Palette Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">C</div><div><b>COLOR STUDIO</b><small>Advanced Color Tools</small></div></div>
+    <nav>
+      <button class="nav active" data-view="studio">◈ <span>Studio</span></button>
+      <button class="nav" data-view="explore">◉ <span>Explore</span></button>
+      <button class="nav" data-view="image">▧ <span>Image to Palette</span></button>
+      <button class="nav" data-view="tools">⌘ <span>Color Tools</span></button>
+      <button class="nav" data-view="gradient">◐ <span>Gradients</span></button>
+      <button class="nav" data-view="accessibility">◉ <span>Accessibility</span></button>
+      <button class="nav" data-view="saved">☆ <span>Saved Palettes</span></button>
+    </nav>
+    <div class="side-section"><label>HARMONY</label>
+      <div id="harmonyList"></div>
+    </div>
+    <div class="pro"><b>✦ Color Studio</b><p>Free browser-first color tools. Your palettes stay on your device.</p></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="search"><span>⌕</span><input id="prompt" placeholder="Try “Sunset Beach” or #7c3aed"><input id="imageInput" type="file" accept="image/*" hidden><button id="imageBtn" title="Extract from image">▣</button></div>
+      <select id="mode"><option value="random">Random</option><option value="monochromatic">Monochromatic</option><option value="analogous">Analogous</option><option value="complementary">Complementary</option><option value="split">Split Complementary</option><option value="triadic">Triadic</option><option value="tetradic">Tetradic</option><option value="warm">Warm</option><option value="cool">Cool</option><option value="pastel">Pastel</option><option value="neon">Neon</option><option value="earth">Earth</option><option value="vintage">Vintage</option><option value="luxury">Luxury</option><option value="cyberpunk">Cyberpunk</option></select>
+      <button class="kbd">Ctrl /</button><button class="primary" id="generate">↻ Generate</button><button class="icon-btn" id="theme">☾</button>
+    </header>
+
+    <section id="studioView" class="view active">
+      <div class="palette-head"><div><span class="eyebrow">PALETTE STUDIO</span><h1>Build a beautiful palette.</h1><p>Press <kbd>Space</kbd> to generate. Lock the colors you love.</p></div><div class="actions"><button id="save" class="ghost">♡ Save</button><button id="exportBtn" class="ghost">⇩ Export</button></div></div>
+      <div class="swatches" id="swatches"></div>
+      <div class="toolbar"><button class="add" id="addColor">＋ Add color</button><button class="primary big" id="generate2">↻ Generate</button><span></span><button class="ghost" id="copyCSS">Copy CSS</button></div>
+
+      <div class="info-grid">
+        <div class="panel">
+          <div class="tabs"><button class="tab active" data-tab="hex">HEX</button><button class="tab" data-tab="rgb">RGB</button><button class="tab" data-tab="hsl">HSL</button><button class="tab" data-tab="oklch">OKLCH</button><button class="tab" data-tab="cmyk">CMYK</button></div>
+          <div id="colorTable"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Palette Preview <button id="copyPalette" class="tiny">Copy</button></div>
+          <div class="palette-preview" id="palettePreview"></div>
+          <div class="preview-labels" id="previewLabels"></div>
+        </div>
+      </div>
+      <div class="panel website">
+        <div class="panel-title">Website Preview <div class="seg"><button class="active" data-device="desktop">▣</button><button data-device="mobile">▯</button></div></div>
+        <div class="mock" id="mock"><div class="mock-nav"><b>STUDIO</b><span>Work　About　Contact</span><button>Get started</button></div><div class="mock-body"><div><small>DESIGN WITH COLOR</small><h2>Make it <em>beautiful.</em></h2><p>Explore a visual system built from your palette. Change colors above and see the interface react instantly.</p><button>Explore palette →</button></div><div class="art"><i></i><i></i><i></i></div></div></div>
+      </div>
+    </section>
+
+    <section id="exploreView" class="view"><div class="page-title"><span class="eyebrow">EXPLORE</span><h1>Curated color palettes</h1><p>Click any palette to load it into the studio.</p></div><div class="curated" id="curated"></div></section>
+
+    <section id="imageView" class="view"><div class="page-title"><span class="eyebrow">IMAGE TO PALETTE</span><h1>Extract colors from an image.</h1><p>Everything is processed locally in your browser.</p><label class="drop" for="imageInput">▧<b>Drop an image here</b><span>or click to browse</span></label><canvas id="canvas" hidden></canvas><div id="imageResult"></div></div></section>
+
+    <section id="toolsView" class="view"><div class="page-title"><span class="eyebrow">COLOR TOOLS</span><h1>Convert, mix and inspect colors.</h1></div><div class="tool-grid">
+      <div class="panel tool"><h3>Color Mixer</h3><input type="color" id="mixA" value="#7c3aed"><input type="color" id="mixB" value="#06b6d4"><div class="mix-result" id="mixResult"></div><code id="mixHex">#000000</code></div>
+      <div class="panel tool"><h3>Color Converter</h3><input id="convertInput" value="#7C3AED" placeholder="#RRGGBB"><div id="convertResult"></div></div>
+      <div class="panel tool"><h3>Contrast Checker</h3><label>Text <input type="color" id="contrastA" value="#ffffff"></label><label>Background <input type="color" id="contrastB" value="#7c3aed"></label><div class="contrast-card" id="contrastResult"></div></div>
+    </div></section>
+
+    <section id="gradientView" class="view"><div class="page-title"><span class="eyebrow">GRADIENTS</span><h1>Generate production-ready gradients.</h1></div><div class="gradient-layout"><div class="panel"><div class="gradient-box" id="gradientBox"></div><div class="gradient-controls"><input type="color" id="gradA" value="#7c3aed"><input type="color" id="gradB" value="#06b6d4"><select id="gradDirection"><option>135deg</option><option>90deg</option><option>45deg</option><option>180deg</option><option>0deg</option></select></div><code id="gradientCSS"></code><button class="primary" id="copyGradient">Copy CSS</button></div></div></section>
+
+    <section id="accessibilityView" class="view"><div class="page-title"><span class="eyebrow">ACCESSIBILITY</span><h1>Design for readable contrast.</h1></div><div class="panel accessibility"><label>Text <input type="color" id="a11yA" value="#ffffff"></label><label>Background <input type="color" id="a11yB" value="#7c3aed"></label><div id="a11yResult"></div></div></section>
+    <section id="savedView" class="view"><div class="page-title"><span class="eyebrow">SAVED</span><h1>Your palettes</h1><p>Stored locally in this browser.</p></div><div class="curated" id="saved"></div></section>
+  </main>
+</div>
+<div id="toast"></div>
+<div class="modal" id="exportModal"><div class="modal-card"><button class="close" id="closeModal">×</button><h2>Export palette</h2><p>Choose a format.</p><div class="export-grid"><button data-export="css">CSS Variables</button><button data-export="json">JSON</button><button data-export="txt">HEX List</button><button data-export="svg">SVG Swatches</button></div></div></div>
+<script src="app.js"></script>
+</body>
+</html>
